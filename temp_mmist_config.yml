@@ -1,0 +1,20 @@
+n_folds: 1
+dataset: "mmist"
+sources:
+  - "WSI"
+train_loop:
+  epochs: 50
+  batch_size: 16
+  patience: 10
+optimizer:
+  lr: 0.001
+  max_lr: 0.01
+model: "healnet"
+survival:
+  loss: "nll" # N/A for classification but retained for config check
+model_params:
+  output_dims: 2 # Binary classification
+  l1: 0.0001
+  class_weights: "None"
+explainer: false
+missing_ablation: false

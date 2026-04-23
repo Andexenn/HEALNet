@@ -1,0 +1,20 @@
+n_folds: 1
+dataset: "$dataset"
+sources:
+  - "$s"
+train_loop:
+  epochs: 50
+  batch_size: 16
+  patience: 10
+optimizer:
+  lr: 0.001
+  max_lr: 0.01
+model: "healnet"
+survival:
+  loss: "nll" 
+model_params:
+  output_dims: 2 
+  l1: 0.0001
+  class_weights: "None"
+explainer: false
+missing_ablation: false
